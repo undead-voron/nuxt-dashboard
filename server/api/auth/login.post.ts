@@ -1,5 +1,6 @@
 import { supabase } from '../../utils/supabase'
 import { signToken } from '../../utils/jwt'
+import { COOKIE_NAMES } from '~~/server/utils/constants'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -24,7 +25,7 @@ export default defineEventHandler(async (event) => {
 
   const token = signToken(user)
 
-  setCookie(event, 'auth_token', token, {
+  setCookie(event, COOKIE_NAMES.ACCESS_TOKEN, token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: false,
