@@ -12,6 +12,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",
     "@tailwindcss/vite": "^4.2.2",
+    "echarts": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
     "nuxt": "^4.4.2",
     "tailwindcss": "^4.2.2",

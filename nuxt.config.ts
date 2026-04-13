@@ -8,6 +8,11 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss(),
     ],
+    optimizeDeps: {
+      include: [
+        'echarts',
+      ]
+    }
   },
    plugins: [
     './app/plugins/auth.client',

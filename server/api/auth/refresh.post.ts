@@ -32,6 +32,7 @@ export default defineEventHandler(async (event) => {
   const user = {
     id: decoded.id,
     email: decoded.email,
+    name: decoded.name || '',
   }
 
   // 4. Issue NEW tokens
