@@ -1,5 +1,5 @@
 import { COOKIE_NAMES } from '~~/server/utils/constants'
-import { verifyToken } from '../../utils/jwt'
+import { verifyAccessToken } from '../../utils/jwt'
 
 export default defineEventHandler((event) => {
   const token = getCookie(event, COOKIE_NAMES.ACCESS_TOKEN)
@@ -8,7 +8,7 @@ export default defineEventHandler((event) => {
     throw createError({ statusCode: 401 })
   }
 
-  const user = verifyToken(token)
+  const user = verifyAccessToken(token)
 
   if (!user) {
     throw createError({ statusCode: 401 })
