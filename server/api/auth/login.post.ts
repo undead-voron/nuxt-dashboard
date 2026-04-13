@@ -1,32 +1,36 @@
+import { supabase } from '../../utils/supabase'
 import { signToken } from '../../utils/jwt'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
 
-  if (body.email === 'test@test.com' && body.password === '123456') {
-    const user = {
-      id: 1,
-      email: body.email,
-      name: 'Denis',
-    }
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: body.email,
+    password: body.password,
+  })
 
-    const token = signToken(user)
-
-    setCookie(event, 'auth_token', token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: false, // true in production
-      path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+  if (error || !data.user) {
+    throw createError({
+      statusCode: 401,
+      message: 'Invalid credentials',
     })
-
-    return {
-      user,
-    }
   }
 
-  throw createError({
-    statusCode: 401,
-    message: 'Invalid credentials',
+  const user = {
+    id: data.user.id,
+    email: data.user.email,
+    name: data.user.user_metadata.name || '',
+  }
+
+  const token = signToken(user)
+
+  setCookie(event, 'auth_token', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: false,
+    path: '/',
+    maxAge: 60 * 60 * 24 * 7,
   })
+
+  return { user }
 })
