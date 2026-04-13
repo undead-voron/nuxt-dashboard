@@ -9,4 +9,7 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+   plugins: [
+    './app/plugins/auth.client',
+  ]
 })
