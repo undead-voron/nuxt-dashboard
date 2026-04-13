@@ -1,20 +1,28 @@
 export const useApi = () => {
   const request = async (url: string, options: any = {}) => {
+    const headers = useRequestHeaders(['cookie'])
+
     try {
-      return await $fetch(url, options)
+      return await $fetch(url, {
+        ...options,
+        headers: {
+          ...headers,
+          ...options.headers,
+        },
+      })
     } catch (err: any) {
-      // If access token expired
       if (err?.response?.status === 401) {
         try {
-          // Try refresh
           await $fetch('/api/auth/refresh', {
             method: 'POST',
+            headers, // also forward cookies here
           })
 
-          // Retry original request
-          return await $fetch(url, options)
-        } catch (refreshError) {
-          // Refresh failed. logout
+          return await $fetch(url, {
+            ...options,
+            headers,
+          })
+        } catch {
           await navigateTo('/login')
         }
       }
