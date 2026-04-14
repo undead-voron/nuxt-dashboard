@@ -13,14 +13,14 @@ export const useApi = () => {
     } catch (err: any) {
       if (err?.response?.status === 401) {
         try {
-          await $fetch('/api/auth/refresh', {
+          const resp = await $fetch.raw('/api/auth/refresh', {
             method: 'POST',
             headers, // also forward cookies here
           })
 
           return await $fetch(url, {
             ...options,
-            headers,
+            headers: {...headers, cookie: resp.headers.getSetCookie()?.join('; ') },
           })
         } catch {
           await navigateTo('/login')

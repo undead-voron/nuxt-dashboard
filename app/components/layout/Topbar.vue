@@ -13,7 +13,7 @@ const toggleDropdown = () => {
 
 const logout = async () => {
   await useAuth().logout()
-  navigateTo('/login2')
+  navigateTo('/login')
 }
 </script>
 

@@ -15,6 +15,24 @@ export const useAuth = () => {
     }
   }
 
+  const fetchUserWithRefresh = async () => {
+    const headers = useRequestHeaders(['cookie'])
+    await fetchUser()
+    if (!user.value) {
+
+      // try refresh
+      try {
+        const resp = await $fetch('/api/auth/refresh', {
+          method: 'POST',
+          headers,
+        })
+        user.value = resp.user
+      } catch (e){
+        user.value = null
+      }
+    } 
+  }
+
   const login = async (data: { email: string; password: string }) => {
     const res = await $fetch('/api/auth/login', {
       method: 'POST',
@@ -54,5 +72,6 @@ export const useAuth = () => {
     login,
     register,
     logout,
+    fetchUserWithRefresh
   }
 }

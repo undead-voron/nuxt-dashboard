@@ -43,6 +43,6 @@ export default defineEventHandler(async (event) => {
   setAuthCookies(event, newAccessToken, newRefreshToken)
 
   return {
-    success: true,
+    user,
   }
 })

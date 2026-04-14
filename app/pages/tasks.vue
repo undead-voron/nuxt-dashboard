@@ -146,13 +146,11 @@ const deleteTask = async (task: Task) => {
         :key="task.id"
         class="flex items-center justify-between p-4 bg-white rounded-xl shadow"
       >
-        <!-- Title -->
         <div>
           <div class="font-medium">{{ task.title }}</div>
           <div class="text-xs text-gray-400">{{ task.created_at }}</div>
         </div>
 
-        <!-- Actions -->
         <div class="flex items-center gap-2">
           <select
             v-model="task.status"

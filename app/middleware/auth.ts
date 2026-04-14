@@ -1,8 +1,8 @@
 export default defineNuxtRouteMiddleware(async (to, from) => {
-  const { user, fetchUser } = useAuth()
+  const { user, fetchUserWithRefresh } = useAuth()
 
   if (!user.value) {
-    await fetchUser()
+    await fetchUserWithRefresh()
   }
 
   if (!user.value) {
