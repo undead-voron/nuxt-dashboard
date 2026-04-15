@@ -16,5 +16,10 @@ export default defineNuxtConfig({
   },
    plugins: [
     './app/plugins/auth.client',
-  ]
+  ],
+  nitro: {
+    prerender: {
+      autoSubfolderIndex: false
+    }
+  }
 })
