@@ -6,3 +6,8 @@ main = ".output/server/index.mjs"
 
 [assets]
 directory = ".output/public"
+
+[observability]
+[observability.logs]
+enabled = false
+invocation_logs = true

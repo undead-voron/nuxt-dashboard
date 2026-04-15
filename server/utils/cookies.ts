@@ -8,7 +8,7 @@ export const setAuthCookies = (
   setCookie(event, COOKIE_NAMES.ACCESS_TOKEN, accessToken, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: false, // true in production
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: 60 * 15,
   })

@@ -8,8 +8,8 @@ const links = [
   { name: 'Tasks', to: '/tasks' },
   { name: 'Analytics', to: '/analytics' },
   { name: 'Bitcoin', to: '/bitcoin' },
-  { name: 'Team', to: '/team' },
-  { name: 'Settings', to: '/settings/profile' },
+  // { name: 'Team', to: '/team' },
+  // { name: 'Settings', to: '/settings/profile' },
 ]
 
 const isActive = (path: string) => route.path.startsWith(path)
