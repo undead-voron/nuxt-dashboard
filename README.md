@@ -1,75 +1,36 @@
-# Nuxt Minimal Starter
+# Nuxt Dashboard — Denis Inozemtsev
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Portfolio project by **Denis Inozemtsev** demonstrating a full-stack dashboard built with Nuxt 4.
 
-## Setup
+**Live:** https://nuxt-dashboard.undeadvoron.workers.dev
 
-Make sure to install dependencies:
+## Features
+
+- **Data visualization** — charts and analytics built with ECharts
+- **SSR** — server-side rendering via Nuxt with a Nitro backend
+- **Navigation** — dashboard layout with sidebar and multiple pages
+- **Live Bitcoin price** — real-time BTC/USDT chart using WebSockets (Binance stream)
+- **Authentication** — JWT-based auth with access/refresh token rotation
+- **Task management** — full CRUD for tasks backed by Supabase
+
+## Stack
+
+- [Nuxt 4](https://nuxt.com) — framework
+- [Tailwind CSS v4](https://tailwindcss.com) — styling
+- [ECharts](https://echarts.apache.org) — charts
+- [Supabase](https://supabase.com) — database and auth
+- [Cloudflare Workers](https://workers.cloudflare.com) — deployment
+
+## Development
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
+## Deploy
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+wrangler deploy
 ```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
