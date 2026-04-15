@@ -10,13 +10,13 @@ export const setAuthCookies = (
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
-    maxAge: 60 * 15,
+    maxAge: 60 * 20,
   })
 
   setCookie(event, COOKIE_NAMES.REFRESH_TOKEN, refreshToken, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
   })
