@@ -1,6 +1,4 @@
-<template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
-</template>
+<script setup lang="ts">
+definePageMeta({ middleware: ['auth'] })
+await navigateTo('/dashboard', { replace: true })
+</script>
