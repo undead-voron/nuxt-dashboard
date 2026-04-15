@@ -7,6 +7,7 @@ const links = [
   { name: 'Dashboard', to: '/dashboard' },
   { name: 'Tasks', to: '/tasks' },
   { name: 'Analytics', to: '/analytics' },
+  { name: 'Bitcoin', to: '/bitcoin' },
   { name: 'Team', to: '/team' },
   { name: 'Settings', to: '/settings/profile' },
 ]

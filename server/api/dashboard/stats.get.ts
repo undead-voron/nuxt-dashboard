@@ -1,10 +1,10 @@
 export default defineEventHandler(() => {
   return {
     tasksOverTime: [
-      { date: 'Mon', completed: 3 },
-      { date: 'Tue', completed: 6 },
-      { date: 'Wed', completed: 2 },
-      { date: 'Thu', completed: 8 },
+      { date: 'Mon', value: 3 },
+      { date: 'Tue', value: 6 },
+      { date: 'Wed', value: 2 },
+      { date: 'Thu', value: 8 },
     ],
 
     taskStatus: [

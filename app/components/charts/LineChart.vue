@@ -2,7 +2,7 @@
 import * as echarts from 'echarts'
 
 const props = defineProps<{
-  data: { date: string; completed: number }[]
+  data: { date: string; value: number }[]
 }>()
 
 const chartRef = ref<HTMLElement | null>(null)
@@ -27,7 +27,7 @@ onMounted(() => {
     series: [
       {
         type: 'line',
-        data: props.data.map(i => i.completed),
+        data: props.data.map(i => i.value),
         smooth: true,
       },
     ],
