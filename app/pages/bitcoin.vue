@@ -16,7 +16,9 @@ onMounted(async () => {
   const res = await fetch(
     `https://api.binance.com/api/v3/trades?symbol=BTCUSDT&limit=${MAX_POINTS}`
   )
-  prices.value = (await res.json()).map((p: any) => parseFloat(p.price))
+  const trades = await res.json()
+  prices.value = trades.map((p: any) => parseFloat(p.price))
+  times.value = trades.map((p: any) => new Date(p.time).toLocaleTimeString())
 
   init({
     title: { text: 'BTC/USDT Live Price' },
