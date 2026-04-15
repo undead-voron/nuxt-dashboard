@@ -11,12 +11,12 @@ export default defineEventHandler(async (event) => {
   const accessToken = getCookie(event, COOKIE_NAMES.ACCESS_TOKEN)
   const refreshToken = getCookie(event, COOKIE_NAMES.REFRESH_TOKEN)
 
-  const decoded = accessToken && verifyAccessToken(accessToken)
+  const decoded = accessToken && await verifyAccessToken(accessToken)
   if (decoded) return
 
   if (!refreshToken) return
 
-  const refreshDecoded: any = verifyRefreshToken(refreshToken)
+  const refreshDecoded: any = await verifyRefreshToken(refreshToken)
   if (!refreshDecoded) return
 
   const user = {
@@ -25,8 +25,8 @@ export default defineEventHandler(async (event) => {
     name: refreshDecoded.name || '',
   }
 
-  const newAccessToken = signAccessToken(user)
-  const newRefreshToken = signRefreshToken(user)
+  const newAccessToken = await signAccessToken(user)
+  const newRefreshToken = await signRefreshToken(user)
 
   setAuthCookies(event, newAccessToken, newRefreshToken)
 })

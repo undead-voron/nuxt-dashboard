@@ -2,7 +2,7 @@ import { supabase } from '../../utils/supabase'
 import { getUserFromEvent } from '../../utils/auth'
 
 export default defineEventHandler(async (event) => {
-  const user: any = getUserFromEvent(event)
+  const user: any = await getUserFromEvent(event)
 
   if (!user) {
     throw createError({ statusCode: 401 })

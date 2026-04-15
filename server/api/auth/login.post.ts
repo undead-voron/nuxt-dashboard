@@ -1,5 +1,6 @@
 import { supabase } from '../../utils/supabase'
-import { signAccessToken } from '../../utils/jwt'
+import { signAccessToken, signRefreshToken } from '../../utils/jwt'
+import { setAuthCookies } from '../../utils/cookies'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -22,8 +23,8 @@ export default defineEventHandler(async (event) => {
     name: data.user.user_metadata.name || '',
   }
 
-  const accessToken = signAccessToken(user)
-  const refreshToken = signRefreshToken(user)
+  const accessToken = await signAccessToken(user)
+  const refreshToken = await signRefreshToken(user)
 
   setAuthCookies(event, accessToken, refreshToken)
 

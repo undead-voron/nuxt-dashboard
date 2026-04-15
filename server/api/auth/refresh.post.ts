@@ -8,7 +8,6 @@ import { setAuthCookies } from '../../utils/cookies'
 import { COOKIE_NAMES } from '../../utils/constants'
 
 export default defineEventHandler(async (event) => {
-  // 1. Get refresh token from cookie
   const refreshToken = getCookie(event, COOKIE_NAMES.REFRESH_TOKEN)
 
   if (!refreshToken) {
@@ -18,8 +17,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // 2. Verify refresh token
-  const decoded: any = verifyRefreshToken(refreshToken)
+  const decoded: any = await verifyRefreshToken(refreshToken)
 
   if (!decoded) {
     throw createError({
@@ -28,21 +26,16 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // 3. Build new payload
   const user = {
     id: decoded.id,
     email: decoded.email,
     name: decoded.name || '',
   }
 
-  // 4. Issue NEW tokens
-  const newAccessToken = signAccessToken(user)
-  const newRefreshToken = signRefreshToken(user) // rotation
+  const newAccessToken = await signAccessToken(user)
+  const newRefreshToken = await signRefreshToken(user)
 
-  // 5. Set cookies (overwrite old ones)
   setAuthCookies(event, newAccessToken, newRefreshToken)
 
-  return {
-    user,
-  }
+  return { user }
 })
