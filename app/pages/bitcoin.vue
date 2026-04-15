@@ -14,12 +14,16 @@ let ws: WebSocket | null = null
 
 onMounted(async () => {
   const res = await fetch(
-    `https://api.binance.com/api/v3/trades?symbol=BTCUSDT&limit=${MAX_POINTS}`
+    `https://api.binance.com/api/v3/aggTrades?symbol=BTCUSDT&endTime=${Date.now()}&startTime=${Date.now() - MAX_POINTS * 1000}`
   )
   const trades = await res.json()
-  prices.value = trades.map((p: any) => parseFloat(p.price))
-  times.value = trades.map((p: any) => new Date(p.time).toLocaleTimeString())
+  const filteredTrades = trades.reduce((acc, value) => {
+    return acc.find(trade => value.T - trade.T < 1000) ? acc : [...acc, value]
+  }, [])
+  prices.value = filteredTrades.map((p: any) => parseFloat(p.p))
+  times.value = filteredTrades.map((p: any) => new Date(p.T).toLocaleTimeString())
 
+  console.log('time', times.value)
   init({
     title: { text: 'BTC/USDT Live Price' },
     tooltip: { trigger: 'axis' },
