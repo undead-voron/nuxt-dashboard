@@ -1,29 +1,18 @@
 <script setup lang="ts">
-import * as echarts from 'echarts'
-
 const props = defineProps<{
   data: { name: string; tasks: number }[]
 }>()
 
-const chartRef = ref<HTMLElement | null>(null)
-let chart: echarts.ECharts
-
-const resizeHandler = () => chart?.resize()
+const { chartRef, init } = useChart()
 
 onMounted(() => {
-  if (!chartRef.value) return
-
-  chart = echarts.init(chartRef.value)
-
-  chart.setOption({
+  init({
     tooltip: {},
     xAxis: {
       type: 'category',
       data: props.data.map(i => i.name),
     },
-    yAxis: {
-      type: 'value',
-    },
+    yAxis: { type: 'value' },
     series: [
       {
         type: 'bar',
@@ -31,13 +20,6 @@ onMounted(() => {
       },
     ],
   })
-
-  window.addEventListener('resize', resizeHandler)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', resizeHandler)
-  chart?.dispose();
 })
 </script>
 
